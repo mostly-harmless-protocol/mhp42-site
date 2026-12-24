@@ -1,0 +1,175 @@
+.hero-rewards {
+  display: none !important;
+}
+
+.rewards-marquee {
+  --marquee-ink: #14181f;
+  --marquee-slate: #3d4a58;
+  --marquee-paper: #f7f6f2;
+  --marquee-line: #11161d1a;
+  position: relative;
+  z-index: 5;
+  overflow: hidden;
+  background:
+    linear-gradient(#f7f6f2f2, #f7f6f2),
+    var(--marquee-paper);
+  border-top: 1px solid var(--marquee-line);
+  border-bottom: 1px solid var(--marquee-line);
+  color: var(--marquee-ink);
+}
+
+.rewards-marquee-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.rewards-marquee-link:focus-visible {
+  outline: 2px solid #8aa0b5;
+  outline-offset: -4px;
+}
+
+.rewards-marquee-viewport {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+
+.rewards-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: rewards-marquee-scroll 42s linear infinite;
+}
+
+.rewards-marquee:hover .rewards-marquee-track,
+.rewards-marquee:focus-within .rewards-marquee-track {
+  animation-play-state: paused;
+}
+
+.rewards-marquee-group {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.rewards-marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 28px;
+  white-space: nowrap;
+}
+
+.rewards-marquee-logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #11161d14;
+  border-radius: 50%;
+  background: #ffffffb8;
+  box-shadow: 0 8px 18px #24303e12;
+}
+
+.rewards-marquee-logo img,
+.rewards-marquee-logo svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.rewards-marquee-logo-neuralink {
+  width: auto;
+  min-width: 42px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: #11161d;
+}
+
+.rewards-marquee-logo-neuralink svg {
+  width: 34px;
+  height: 22px;
+}
+
+.rewards-marquee-copy {
+  display: grid;
+  gap: 2px;
+}
+
+.rewards-marquee-kicker {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--marquee-slate);
+  font-family: Outfit, Segoe UI, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.rewards-marquee-title {
+  letter-spacing: -0.02em;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.rewards-marquee-dot {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #8aa0b5;
+  opacity: 0.7;
+}
+
+@keyframes rewards-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (width <= 640px) {
+  .rewards-marquee-item {
+    gap: 10px;
+    padding: 13px 18px;
+  }
+
+  .rewards-marquee-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .rewards-marquee-logo-neuralink {
+    min-width: 36px;
+    padding: 0 10px;
+  }
+
+  .rewards-marquee-logo-neuralink svg {
+    width: 28px;
+    height: 18px;
+  }
+
+  .rewards-marquee-title {
+    font-size: 1.12rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rewards-marquee-viewport {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .rewards-marquee-track {
+    animation: none;
+    transform: none;
+  }
+
+  .rewards-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+}
